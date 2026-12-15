@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jina Lee — Spatial Designer</title>
+<meta name="claude:search" content="Dark, gallery-style portfolio website of a spatial, interior and millwork designer. Visitors scroll through interior, exhibition and millwork project grids, open project pages with photo galleries, drawings and short films, and view shop drawings in a lightbox. It resembles an editorial design monograph with large serif type.">
+<meta name="description" content="Jina Lee — spatial, interior and millwork designer based in Vancouver, BC.">
+<link rel="icon" type="image/png" href="img/fav-j-64.png">
+<link rel="apple-touch-icon" href="img/fav-j.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: quiet, editorial, gallery-like — the owner's existing dark portfolio, refined
+IDEA: a printed design monograph whose pages open slowly: curtain, plates unveiled, lines drawn
+PICTURE: the portrait bleeding off the right edge, easing in from a slow zoom
+COLOUR and TYPE: charcoal #232323, warm off-white, muted greige; DM Serif Display + DM Sans
+LAYOUT: full-bleed hero, marquee band, plate grids with captions, quiet text sections
+*/
+:root{color-scheme:dark;--bg:#232323;--bg2:#1b1b1b;--ink:#ece8e1;--mute:#9b968e;--line:#3a3836;--warm:#c9b79c;--ease:cubic-bezier(.19,1,.22,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.75 "DM Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body.lock{overflow:hidden}
+h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;margin:0;line-height:1.1;text-wrap:balance}
+p{margin:0}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,20px)}
+.sp{letter-spacing:.38em;text-transform:uppercase;font-size:12px;font-weight:400;color:var(--mute)}
+a:focus-visible,button:focus-visible{outline:1px solid var(--warm);outline-offset:4px}
+
+/* loader curtain */
+#ld{position:fixed;inset:0;z-index:100;background:#161616;display:flex;align-items:center;justify-content:center;transition:transform 1.3s var(--ease) .2s}
+#ld span{font:400 22px "DM Serif Display",serif;color:#8d8983;opacity:0;animation:ldin 1s var(--ease) .1s forwards}
+#ld i{position:absolute;left:50%;bottom:38%;width:120px;height:1px;margin-left:-60px;background:#3d3b38;overflow:hidden}
+#ld i::after{content:"";position:absolute;inset:0;background:var(--warm);transform:scaleX(0);transform-origin:left;animation:bar 1.1s var(--ease) .2s forwards}
+#ld.up{transform:translateY(-100%)}
+@keyframes ldin{to{opacity:1}}@keyframes bar{to{transform:scaleX(1)}}
+
+/* nav */
+header{position:fixed;inset:0 0 auto;z-index:20;transition:background .5s,transform .6s var(--ease)}
+header.solid{background:rgba(27,27,27,.9);backdrop-filter:blur(10px)}
+header.hide{transform:translateY(-100%)}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:18px max(5vw,20px)}
+.about .me{width:min(320px,70%);aspect-ratio:4/5;object-fit:cover;object-position:50% 25%;display:block;margin-bottom:40px;filter:grayscale(.15)}
+.brand{display:flex;align-items:center;gap:12px}.brand img{display:block;height:30px;width:auto}.brand .wm{height:16px;opacity:.92}@media(max-width:720px){.brand .wm{display:none}}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--ink);display:inline-block}
+.nav ul{display:flex;gap:clamp(14px,4vw,56px);list-style:none;margin:0;padding:0}
+.nav a.l{position:relative;font:400 15px "DM Serif Display",serif;display:inline-flex;min-height:44px;align-items:center}
+.nav a.l::after{content:"";position:absolute;left:0;right:0;bottom:10px;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
+.nav .si{display:flex;gap:10px;align-items:center;margin-left:clamp(0px,1vw,12px)}.nav a.ic{width:32px;height:32px;border:1px solid rgba(235,231,224,.35);border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font:600 12px/1 "DM Sans",sans-serif;letter-spacing:.02em;color:var(--ink);transition:background .3s,color .3s,border-color .3s}.nav a.ic:hover{background:var(--ink);color:#232323;border-color:var(--ink)}
+.nav a.l:hover::after{transform:scaleX(1);transform-origin:left}
+
+/* hero */
+.hero{position:relative;height:100vh;min-height:560px;max-height:960px;display:flex;align-items:center;overflow:hidden;background:#262626}
+.hero .ph{position:absolute;inset:0 0 0 auto;width:min(100%,max(62%,900px));will-change:transform}
+.hero .ph img{width:100%;height:100%;object-fit:cover;object-position:80% 30%;transform:scale(1.14);transition:transform 2.8s var(--ease)}
+.go .hero .ph img{transform:scale(1)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#262626 28%,rgba(38,38,38,.55) 52%,rgba(38,38,38,0) 72%);pointer-events:none}
+.hero .in{position:relative;z-index:1;padding-left:max(13vw,24px);will-change:transform}
+.name{font:400 clamp(56px,8.5vw,118px)/1 "DM Serif Display",serif;letter-spacing:-.02em;color:#b9b6b1;display:flex;overflow:hidden;padding-bottom:.08em}
+.name span{display:inline-block;transform:translateY(105%);transition:transform 1.4s var(--ease)}
+.go .name span{transform:none}
+.hero .sp{margin-top:18px;text-align:right;color:#a5a19a;opacity:0;letter-spacing:.9em;transition:opacity 1.6s ease 1s,letter-spacing 2s var(--ease) 1s}
+.go .hero .sp{opacity:1;letter-spacing:.38em}
+.scroll{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);z-index:1;display:flex;flex-direction:column;align-items:center;gap:10px;font-size:10px;opacity:0;transition:opacity 1s 1.8s}
+.go .scroll{opacity:1}
+.scroll i{width:1px;height:46px;background:#4a4744;position:relative;overflow:hidden}
+.scroll i::after{content:"";position:absolute;left:0;top:-50%;width:1px;height:50%;background:var(--ink);animation:drip 2.2s var(--ease) infinite}
+@keyframes drip{to{top:110%}}
+
+/* reveal primitives */
+.rv{opacity:0;transform:translateY(20px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.mask{display:block;overflow:hidden;padding-bottom:.08em}
+.mask>span{display:inline-block;transform:translateY(105%);transition:transform 1.3s var(--ease)}
+.in .mask>span,.mask.in>span{transform:none}
+.words .w{display:inline-block;opacity:0;transform:translateY(.5em);filter:blur(6px);transition:opacity 1s var(--ease),transform 1s var(--ease),filter 1s var(--ease)}
+.words.in .w{opacity:1;transform:none;filter:none}
+
+/* intro */
+.intro{padding:clamp(90px,13vw,180px) 0 clamp(60px,8vw,110px);text-align:center}
+.intro p.q{font:400 clamp(24px,3vw,36px)/1.45 "DM Serif Display",serif;max-width:25em;margin:22px auto 0}
+.intro p.s{max-width:40em;margin:28px auto 0;color:var(--mute)}
+
+/* marquee */
+.mq{overflow:hidden;border-block:1px solid var(--line);padding:clamp(14px,2vw,22px) 0;white-space:nowrap}
+.mq .tr{display:inline-flex;will-change:transform}
+.mq span{font:400 clamp(40px,7vw,96px)/1 "DM Serif Display",serif;padding-right:.5em;color:transparent;-webkit-text-stroke:1px #6d6964}
+.mq span.f{color:#4a4743;-webkit-text-stroke:0}
+
+/* section head */
+.sec{padding:clamp(60px,8vw,110px) 0}
+.sh{position:relative;display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:clamp(28px,4vw,52px);padding-bottom:20px}
+.sh::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--line);transform:scaleX(0);transform-origin:left;transition:transform 1.6s var(--ease) .2s}
+.sh.in::after{transform:scaleX(1)}
+.sh h2{font-size:clamp(34px,4.4vw,52px)}
+.sh p{max-width:34em;color:var(--mute);font-size:15px}
+
+/* plates */
+.plates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,28px)}
+.pw{--d:0s}
+.plate{position:relative;display:block;width:100%;cursor:pointer;background:none;border:0;padding:0;color:inherit;text-align:left;font:inherit}
+.plate .im{aspect-ratio:3/4;overflow:hidden;background:#1a1a1a;position:relative;clip-path:inset(100% 0 0 0);transition:clip-path 1s var(--ease) var(--d)}
+.pw.in .im{clip-path:inset(0 0 0 0)}
+.plate img{width:100%;height:110%;margin-top:-5%;object-fit:cover;filter:brightness(.72) saturate(.9);transform:scale(1.15);transition:transform 1.2s var(--ease) var(--d),filter .8s ease}
+.pw.in .plate img{transform:scale(1)}
+.plate img{translate:0 var(--py,0px)}
+.plate:hover img,.plate:focus-visible img{filter:brightness(.95) saturate(1)}
+.plate .ov{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:16px;pointer-events:none}
+.plate .ov h3{font-size:clamp(19px,1.9vw,25px);font-weight:700;color:#fff;text-shadow:0 1px 18px rgba(0,0,0,.5);transition:transform .8s var(--ease)}
+.plate .ov span{font-size:12px;letter-spacing:.12em;color:#e7e2da;margin-top:6px;text-shadow:0 1px 12px rgba(0,0,0,.6);transition:opacity .6s,transform .8s var(--ease)}
+.plate:hover .ov h3{transform:translateY(-6px)}
+.plate:hover .ov span{transform:translateY(-6px)}
+.cap{padding-top:14px;font-size:14px;color:var(--mute);line-height:1.6;opacity:0;transform:translateY(10px);transition:opacity .8s ease calc(var(--d) + .3s),transform .8s var(--ease) calc(var(--d) + .3s)}
+.pw.in .cap{opacity:1;transform:none}
+.cap b{display:block;font-weight:400;color:var(--ink);font-size:13px;letter-spacing:.06em}
+
+/* canada */
+.ca{background:var(--bg2)}
+.job{position:relative;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,4vw,64px);padding:clamp(28px,3.5vw,44px) 0}
+.job::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--line);transform:scaleX(0);transform-origin:left;transition:transform 1.4s var(--ease)}
+.job.in::before{transform:scaleX(1)}
+.job h3{font-size:clamp(24px,2.6vw,34px);transition:transform .7s var(--ease),color .5s}
+.job:hover h3{transform:translateX(10px);color:var(--warm)}
+.job .loc{margin-top:10px}
+.job p{color:#cfcac2}
+.job ul{margin:14px 0 0;padding-left:18px;color:var(--mute);font-size:15px}
+.job li{margin:5px 0}
+.sdh{margin-top:clamp(56px,7vw,100px);padding-top:clamp(28px,3.5vw,44px);border-top:1px solid var(--line)}.sdh p{color:var(--mute);max-width:640px;margin:10px 0 0}
+.sdg{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:clamp(14px,2vw,26px);margin-top:clamp(24px,3vw,40px)}
+.sdg button{all:unset;cursor:pointer;display:block}.sdg .th{aspect-ratio:4/3;background:#f4f2ee;overflow:hidden}.sdg img{width:100%;height:100%;object-fit:contain;transition:transform .8s var(--ease)}.sdg button:hover img{transform:scale(1.04)}
+.sdg h4{font:400 19px/1.3 "DM Serif Display",Georgia,serif;margin:14px 0 6px;color:var(--ink)}.sdg p{margin:0;font-size:13.5px;line-height:1.6;color:var(--mute)}
+.lbx{position:fixed;inset:0;z-index:200;background:rgba(15,15,15,.96);display:none;align-items:center;justify-content:center;padding:4vh 3vw;cursor:zoom-out}.lbx.on{display:flex}.lbx img{max-width:100%;max-height:100%;background:#fff}
+.jl{height:1px;background:var(--line)}
+.note{margin-top:22px;font-size:13px;color:var(--mute)}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px)}
+.about .lead{font:400 clamp(21px,2.3vw,28px)/1.5 "DM Serif Display",serif;margin-top:20px}
+.about .body{margin-top:22px;color:var(--mute)}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:14px;padding:16px 0;border-top:1px solid var(--line)}
+.tl b{font:400 15px "DM Serif Display",serif;white-space:nowrap}
+.tl span{color:#cfcac2;font-size:15px}
+.sk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:36px}
+.sk h3{font-size:18px;margin-bottom:10px}
+.sk ul{list-style:none;margin:0;padding:0;font-size:14px;color:var(--mute)}
+.sk li{padding:3px 0}
+
+/* contact */
+.contact{background:var(--bg2);text-align:center;padding:clamp(90px,11vw,160px) 0}
+.contact h2{font-size:clamp(44px,7vw,92px);font-weight:400;margin-top:14px}
+.cl{display:flex;justify-content:center;flex-wrap:wrap;gap:18px 56px;margin-top:44px}
+.cl div{display:flex;flex-direction:column;gap:4px}
+.cl a,.cl span.v{position:relative;font:400 18px "DM Serif Display",serif;overflow-wrap:anywhere}
+.cl a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1px;background:var(--warm);transform:scaleX(0);transform-origin:right;transition:transform .6s var(--ease)}
+.cl a:hover::after{transform:scaleX(1);transform-origin:left}
+footer{padding:26px 0;text-align:center;font:400 13px "DM Serif Display",serif;color:#5d5a56;background:var(--bg2)}
+
+/* cursor */
+.cur{position:fixed;left:0;top:0;z-index:60;pointer-events:none;width:44px;height:44px;margin:-22px 0 0 -22px;border:1px solid rgba(236,232,225,.55);border-radius:50%;display:none;align-items:center;justify-content:center;transition:width .5s var(--ease),height .5s var(--ease),margin .5s var(--ease),background .4s,border-color .4s}
+.cur b{font:400 11px "DM Sans",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#1b1b1b;opacity:0;transition:opacity .3s}
+.cur.big{width:96px;height:96px;margin:-48px 0 0 -48px;background:rgba(236,232,225,.92);border-color:transparent}
+.cur.big b{opacity:1}
+.cur.sm{width:16px;height:16px;margin:-8px 0 0 -8px;background:var(--ink)}
+@media(pointer:fine){.cur{display:flex}}
+
+/* project panel */
+.pj{position:fixed;inset:0;z-index:70;background:#1b1b1b;overflow-y:auto;overscroll-behavior:contain;opacity:0;visibility:hidden;transform:translateY(40px);transition:opacity .6s var(--ease),transform .8s var(--ease),visibility .6s}
+.pj.on{opacity:1;visibility:visible;transform:none}
+.pj-bar{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px max(5vw,20px);background:rgba(27,27,27,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.pj-bar button{background:none;border:0;color:var(--ink);cursor:pointer;min-height:44px;padding:0 6px;font:400 15px "DM Serif Display",serif;display:inline-flex;align-items:center;gap:8px}
+.pj-bar .x{font:300 30px/1 "DM Sans",sans-serif;width:44px;justify-content:center}
+.pj-nav{display:flex;gap:4px}
+.pj-hero{width:100%;max-height:82vh;object-fit:cover;display:block}
+.pj-body{max-width:1240px;margin:0 auto;padding:clamp(36px,5vw,72px) max(5vw,20px)}
+.pj-head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,72px);align-items:start}
+.pj h2{font-size:clamp(34px,4.6vw,56px)}
+.pj .kind{margin-top:14px}
+.pj-desc p{color:#cfcac2;margin-top:16px;font-size:16px}
+.pj-desc p:first-child{margin-top:28px}
+.facts2{margin:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);border-top:1px solid var(--line)}
+.facts2 dt,.facts2 dd{margin:0;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
+.facts2 dt{color:var(--mute);letter-spacing:.14em;text-transform:uppercase;font-size:11px;padding-top:15px}
+.facts2 dd{color:var(--ink)}
+.pj-gal{display:grid;gap:clamp(12px,2vw,24px);margin-top:clamp(36px,5vw,64px)}
+.pj-gal img,.pj-gal video{width:100%;height:auto;display:block;background:#141414}
+.pj-art{margin-top:clamp(56px,7vw,110px);padding-top:clamp(28px,4vw,48px);border-top:1px solid var(--line)}
+.pj-art h3{font:400 clamp(28px,4vw,48px)/1.1 "DM Serif Display",serif;margin:8px 0 clamp(24px,3vw,40px)}
+.art-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(10px,1.6vw,20px)}
+.pj-gal .gh{font:400 clamp(22px,2.6vw,32px)/1.2 "DM Serif Display",serif;margin:clamp(28px,4vw,56px) 0 4px;color:var(--ink)}.pj-gal .gh:first-child{margin-top:0}
+.films{display:flex;gap:clamp(10px,1.6vw,20px);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px;scrollbar-width:thin}.films video{flex:none;height:min(72vh,640px);width:auto;max-width:100%;scroll-snap-align:start;background:#141414}
+.art-grid figure{margin:0}.art-grid img,.art-grid video{width:100%;height:auto;display:block;background:#141414}.art-grid figcaption b{display:block;font-weight:500}.art-grid figcaption span{display:block;margin-top:6px;text-transform:none;letter-spacing:.01em;font-size:13px;line-height:1.6;color:#b8b4ad}
+.art-grid figcaption{font:400 11px/1.4 "DM Sans",sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#8d8983;margin-top:10px}
+.art-grid .wide{grid-column:1/-1}
+@media(max-width:720px){.art-grid{grid-template-columns:1fr}}
+.pj-next{display:block;width:100%;margin-top:clamp(48px,6vw,90px);padding:clamp(28px,4vw,48px) 0;background:none;border:0;border-top:1px solid var(--line);color:var(--ink);text-align:left;cursor:pointer}
+.pj-next span{display:block}
+.pj-next b{display:block;font:400 clamp(28px,4vw,48px)/1.1 "DM Serif Display",serif;margin-top:8px;transition:transform .7s var(--ease)}
+.pj-next:hover b{transform:translateX(14px)}
+@media(max-width:760px){.pj-head{grid-template-columns:minmax(0,1fr)}.pj-nav .t{display:none}}
+
+
+
+/* stats */
+.stats{display:flex;justify-content:center;flex-wrap:wrap;gap:24px clamp(32px,6vw,96px);margin:clamp(48px,6vw,80px) auto 0;padding-top:clamp(28px,3vw,40px);border-top:1px solid var(--line);max-width:860px}
+.stats div{display:flex;flex-direction:column;align-items:center;gap:6px}
+.stats b{font:400 clamp(44px,5.4vw,68px)/1 "DM Serif Display",serif;color:var(--ink)}
+.stats b sup{font-size:.45em;color:var(--warm);margin-left:2px}
+.stats div>span{font-size:13px;color:var(--mute);text-align:center}
+@media(max-width:600px){.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.stats div>span{font-size:12px;line-height:1.4}}
+
+/* scope flow */
+.flow{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;counter-reset:f}
+.flow li{position:relative;margin:0;padding:14px 14px 14px;border:1px solid var(--line);font-size:13.5px;line-height:1.5;color:var(--mute);counter-increment:f}
+.flow li b{display:block;font:400 16px/1.3 "DM Serif Display",serif;color:var(--warm);margin-bottom:6px}
+.flow li:not(:last-child)::after{content:"→";position:absolute;right:-10px;top:50%;transform:translate(50%,-50%);color:var(--mute);font-size:13px;background:var(--bg2);line-height:1}
+.flow-h{margin-top:26px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#8d8983}
+@media(max-width:900px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.flow li::after{display:none}}
+@media(max-width:480px){.flow{grid-template-columns:minmax(0,1fr)}}
+/* work index: category cards */
+.cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,28px)}
+.cat{position:relative;display:block;aspect-ratio:4/5;overflow:hidden;background:#1a1a1a;color:#fff}
+.cat img{width:100%;height:100%;object-fit:cover;filter:brightness(.55) saturate(.85);transform:scale(1.04);transition:transform 1.4s var(--ease),filter .8s ease}
+.cat.dw img{object-position:30% 12%;filter:brightness(.5) grayscale(.2) sepia(.25)}
+.cat:hover img,.cat:focus-visible img{transform:scale(1.1);filter:brightness(.78) saturate(1)}
+.cat .tx{position:absolute;inset:auto 0 0 0;padding:clamp(20px,2.4vw,32px);background:linear-gradient(0deg,rgba(20,20,20,.85),rgba(20,20,20,0))}
+.cat h3{font-size:clamp(30px,3.2vw,44px)}
+.cat .ct{display:block;margin-top:10px;font-size:14px;color:#e7e2da}
+.cat .go{display:inline-flex;align-items:center;gap:10px;margin-top:18px;font:400 15px "DM Serif Display",serif;color:var(--warm)}
+.cat .go i{display:inline-block;width:28px;height:1px;background:currentColor;transition:width .6s var(--ease)}
+.cat:hover .go i{width:52px}
+@media(max-width:760px){.cats{grid-template-columns:minmax(0,1fr)}.cat{aspect-ratio:16/11}}
+
+@media(prefers-reduced-motion:reduce){
+#ld{display:none}.name span,.mask>span,.hero .ph img,.plate img{transform:none!important;transition:none!important}
+.rv,.words .w,.cap,.hero .sp,.scroll,.pj{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}
+.plate .im{clip-path:none!important;transition:none!important}.sh::after,.job::before{transform:none!important}
+.scroll i::after{animation:none}.cur{display:none!important}}
+
+@media(max-width:900px){.plates{grid-template-columns:repeat(2,minmax(0,1fr))}.job,.about{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+.hero{height:88vh;align-items:flex-end;padding-bottom:110px}
+.hero .ph{width:100%}
+.hero::after{background:linear-gradient(0deg,#262626 18%,rgba(38,38,38,.3) 60%,rgba(38,38,38,.1))}
+.hero .in{padding-left:24px}.hero .sp{text-align:left}
+.nav ul{gap:16px}.nav a.l{font-size:14px}
+.plates{gap:10px}.plate .ov h3{font-size:16px}.plate .ov span{display:none}.cap{font-size:12px}
+.tl li{grid-template-columns:minmax(0,1fr);gap:2px}.sk{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+</head>
+<body class="lock">
+<div id="ld" aria-hidden="true"><span>Jina Lee</span><i></i></div>
+<div class="cur" id="cur" aria-hidden="true"><b>View</b></div>
+
+<header id="hd">
+<nav class="nav" aria-label="Main">
+<a href="#top" aria-label="Home"><span class="dot"></span></a>
+<ul>
+<li><a class="l" href="#work">Work</a></li>
+<li><a class="l" href="#about">About</a></li>
+<li><a class="l" href="#contact">Contact</a></li>
+<li class="si"><a class="ic" href="https://www.linkedin.com/in/yijin-lee-606766209/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h3.96V21H3zM9.5 9.75h3.8v1.54h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.53 4.78 5.83V21h-3.96v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.69V21H9.5z"/></svg></a><a class="ic" href="https://www.instagram.com/jina_portfolio_/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor" stroke="none"/></svg></a></li>
+</ul>
+</nav>
+</header>
+
+<main id="top">
+<section class="hero">
+<div class="ph" id="ph"><img src="img/hero.jpg" alt="Portrait of Jina Lee"></div>
+<div class="in" id="hin">
+<h1 class="name" aria-label="Jina Lee"><span aria-hidden="true">Jina&nbsp;Lee</span></h1>
+<div class="sp">Spatial &amp; Millwork Designer</div>
+</div>
+<div class="scroll sp"><span>Scroll</span><i></i></div>
+</section>
+
+<section class="intro wrap">
+<div class="sp rv">Millwork · Interior · Exhibition</div>
+<p class="q words" id="q">I design spaces that hold a feeling and a story, and I follow them all the way to how they are built.</p>
+<p class="s rv">Since 2017 I have designed commercial interiors, showrooms, restaurants and exhibition halls in Seoul. Today I work on custom millwork in Vancouver, turning design intent into drawings that can be fabricated and installed.</p>
+<div class="stats rv" aria-label="At a glance">
+<div><b><span id="yrs">9</span><sup>+</sup></b><span>Years in spatial design</span></div>
+<div><b>19</b><span>Projects in this portfolio</span></div>
+<div><b>2</b><span>Countries · Korea &amp; Canada</span></div>
+</div>
+</section>
+
+<div class="mq" aria-hidden="true"><div class="tr" id="mq"></div></div>
+
+<section class="sec" id="work">
+<div class="wrap">
+<div class="sh rvx"><h2><span class="mask"><span>Work</span></span></h2><p class="rv">Three areas of practice. Choose one to see the projects.</p></div>
+<div class="cats">
+<a class="cat dw rv" href="#millwork"><img src="img/sd/11.jpg" alt="Millwork shop drawing" loading="lazy"><div class="tx"><h3>Millwork</h3><span class="ct">4 projects · Canada, 2025 — now</span><span class="go">View projects <i></i></span></div></a>
+<a class="cat rv" href="#interior" style="transition-delay:.12s"><img src="img/stella.jpg" alt="Interior project" loading="lazy"><div class="tx"><h3>Interior</h3><span class="ct">10 projects · Seoul, 2021 — 2024</span><span class="go">View projects <i></i></span></div></a>
+<a class="cat rv" href="#exhibition" style="transition-delay:.24s"><img src="img/changwon.jpg" alt="Exhibition project" loading="lazy"><div class="tx"><h3>Exhibition</h3><span class="ct">5 bid proposals · Korea, 2020 — 2021</span><span class="go">View projects <i></i></span></div></a>
+</div>
+</div>
+</section>
+
+<section class="sec ca" id="millwork">
+<div class="wrap">
+<div class="sh rvx"><h2><span class="mask"><span>Millwork <em style="font-weight:400;font-style:normal">— Canada</em></span></span></h2><p class="rv">Vesta Cucine, Richmond, BC · 2025 to present. Shop drawing review, site coordination and installation follow-up between designers, contractors and the factory.</p></div>
+<div id="ca"></div>
+<div class="sdh rv"><span class="sp">Shop Drawings &amp; Details</span><p>Details I resolved myself to carry out the ID drawings: referencing the ID details, then working out how each one is built directly with our partner fabricators. Project and company names have been removed.</p></div>
+<div class="sdg" id="sdg"></div>
+<div class="jl"></div>
+<p class="note">Project drawings belong to their owners and consultants. Each entry describes my own role.</p>
+</div>
+</section>
+
+<section class="sec" id="interior">
+<div class="wrap">
+<div class="sh rvx"><h2><span class="mask"><span>Interior</span></span></h2><p class="rv">Commercial interiors, showrooms, food and beverage spaces and a bank branch in Seoul.</p></div>
+<div class="plates" id="int"></div>
+</div>
+</section>
+
+<section class="sec" id="exhibition">
+<div class="wrap">
+<div class="sh rvx"><h2><span class="mask"><span>Exhibition</span></span></h2><p class="rv">Public exhibition and visitor spaces for museums, education centres and cultural sites across Korea.</p></div>
+<div class="plates" id="exh"></div>
+</div>
+</section>
+
+
+<section class="sec" id="about">
+<div class="wrap about">
+<div>
+<img class="me rv" src="img/about.jpg" alt="Jina Lee" loading="lazy">
+<div class="sp rv">About</div>
+<p class="lead words">For me, a space is finished only when what was imagined has been built correctly.</p>
+<p class="body rv">In Korea I led projects from bid proposals and 3D visualization through material and furniture selection, construction drawings and site supervision, working closely with contractors and fabricators. In Canada I bring that background to custom millwork: reading design intent, checking it against site conditions, and resolving details before they reach the shop floor.</p>
+</div>
+<div class="rv">
+<ul class="tl">
+<li><b>2025 — now</b><span>Vesta Cucine, Richmond, BC · Millwork shop drawings and site coordination, BC and Ontario projects</span></li>
+<li><b>2017 — 2025</b><span>Spatial and interior design, Seoul · Commercial interiors, F&amp;B, showrooms, exhibitions and booths</span></li>
+</ul>
+<div class="sk">
+<div><h3>Software</h3><ul><li>AutoCAD</li><li>SketchUp</li><li>3ds Max · V-Ray</li><li>Lumion · Enscape</li><li>Illustrator</li><li>Excel · PowerPoint</li></ul></div>
+<div><h3>Practice</h3><ul><li>Shop drawing review</li><li>RFI / ASI follow-up</li><li>Site measure &amp; mock-ups</li><li>Materials &amp; samples</li><li>Quantity takeoff</li><li>Bid &amp; design proposals</li></ul></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="contact" id="contact">
+<div class="wrap">
+<div class="sp rv">Contact</div>
+<h2 class="rvx"><span class="mask"><span>Let's talk.</span></span></h2>
+<div class="cl rv">
+<div><span class="sp">Email</span><a href="mailto:dldlwls789@gmail.com">dldlwls789@gmail.com</a></div>
+<div><span class="sp">Phone</span><span class="v">+1 604 358 1274</span></div>
+<div><span class="sp">LinkedIn</span><a href="https://www.linkedin.com/in/yijin-lee-606766209/" target="_blank" rel="noopener">Yijin (Jina) Lee</a></div>
+<div><span class="sp">Instagram</span><a href="https://www.instagram.com/jina_portfolio_/" target="_blank" rel="noopener">@jina_portfolio_</a></div>
+</div>
+</div>
+</section>
+</main>
+<footer>© 2026 Jina Lee · Vancouver</footer>
+
+<div class="pj" id="pj" role="dialog" aria-modal="true" aria-labelledby="pjt" tabindex="-1">
+<div class="pj-bar"><button class="x" type="button" aria-label="Close project">×</button>
+<div class="pj-nav"><button class="pv" type="button" aria-label="Previous project">‹ <span class="t">Previous</span></button><button class="nx" type="button" aria-label="Next project"><span class="t">Next</span> ›</button></div></div>
+<div id="pjc"></div>
+</div>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const GAL={"stella":["img/p/stella/01.jpg","img/p/stella/02.jpg","img/p/stella/03.jpg","img/p/stella/04.jpg","img/p/stella/05.jpg","img/p/stella/06.jpg","img/p/stella/07.jpg","img/p/stella/08.jpg","img/p/stella/09.jpg","img/p/stella/10.jpg","img/p/stella/11.jpg","img/p/stella/12.jpg","img/p/stella/13.jpg","img/p/stella/14.jpg"],"wonsoju":["img/p/wonsoju/01.jpg","img/p/wonsoju/02.jpg","img/p/wonsoju/03.jpg","img/p/wonsoju/04.jpg","img/p/wonsoju/05.jpg","img/p/wonsoju/06.jpg","img/p/wonsoju/07.jpg","img/p/wonsoju/08.jpg","img/p/wonsoju/09.jpg","img/p/wonsoju/10.jpg","img/p/wonsoju/11.jpg","img/p/wonsoju/12.jpg","img/p/wonsoju/13.jpg","img/p/wonsoju/14.jpg","img/p/wonsoju/15.jpg","img/p/wonsoju/16.jpg","img/p/wonsoju/17.jpg","img/p/wonsoju/18.jpg","img/p/wonsoju/19.jpg","img/p/wonsoju/20.jpg","img/p/wonsoju/21.jpg","img/p/wonsoju/22.jpg","img/p/wonsoju/23.jpg","img/p/wonsoju/24.jpg","img/p/wonsoju/25.jpg","img/p/wonsoju/26.jpg","img/p/wonsoju/27.jpg","img/p/wonsoju/28.jpg","img/p/wonsoju/29.jpg","img/p/wonsoju/30.jpg","img/p/wonsoju/31.jpg","img/p/wonsoju/32.jpg","img/p/wonsoju/33.jpg","img/p/wonsoju/34.jpg","img/p/wonsoju/35.jpg"],"morevision":[{"h":"Lounge"},"img/p/morevision/01.jpg","img/p/morevision/02.jpg","img/p/morevision/03.jpg","img/p/morevision/04.jpg","img/p/morevision/05.jpg","img/p/morevision/06.jpg","img/p/morevision/07.jpg","img/p/morevision/08.jpg","img/p/morevision/09.jpg","img/p/morevision/10.jpg","img/p/morevision/11.jpg","img/p/morevision/12.jpg","img/p/morevision/13.jpg","img/p/morevision/14.jpg","img/p/morevision/15.jpg","img/p/morevision/16.jpg","img/p/morevision/17.jpg","img/p/morevision/18.jpg",{"h":"Rooftop"},"img/p/morevision/19.jpg","img/p/morevision/20.jpg","img/p/morevision/21.jpg","img/p/morevision/22.jpg","img/p/morevision/23.jpg","img/p/morevision/24.jpg","img/p/morevision/25.jpg","img/p/morevision/26.jpg","img/p/morevision/27.jpg","img/p/morevision/28.jpg","img/p/morevision/29.jpg","img/p/morevision/30.jpg","img/p/morevision/31.jpg","img/p/morevision/32.jpg","img/p/morevision/33.jpg","img/p/morevision/34.jpg","img/p/morevision/35.jpg","img/p/morevision/36.jpg","img/p/morevision/37.jpg","img/p/morevision/38.jpg","img/p/morevision/39.jpg","img/p/morevision/40.jpg","img/p/morevision/41.jpg","img/p/morevision/42.jpg","img/p/morevision/43.jpg","img/p/morevision/44.jpg"],"montoto":["img/p/montoto/01.jpg","img/p/montoto/02.jpg","img/p/montoto/03.jpg","img/p/montoto/04.jpg","img/p/montoto/05.jpg","img/p/montoto/06.jpg","img/p/montoto/07.jpg","img/p/montoto/08.jpg","img/p/montoto/09.jpg","img/p/montoto/10.jpg","img/p/montoto/11.jpg","img/p/montoto/12.jpg","img/p/montoto/13.jpg","img/p/montoto/14.jpg","img/p/montoto/15.jpg","img/p/montoto/16.jpg","img/p/montoto/17.jpg","img/p/montoto/18.jpg","img/p/montoto/19.jpg","img/p/montoto/20.jpg","img/p/montoto/21.jpg","img/p/montoto/22.jpg","img/p/montoto/23.jpg","img/p/montoto/24.jpg","img/p/montoto/25.jpg","img/p/montoto/26.jpg","img/p/montoto/27.jpg","img/p/montoto/28.jpg","img/p/montoto/29.jpg","img/p/montoto/30.jpg","img/p/montoto/31.jpg","img/p/montoto/32.jpg","img/p/montoto/33.jpg","img/p/montoto/34.jpg","img/p/montoto/35.jpg","img/p/montoto/36.jpg","img/p/montoto/37.jpg","img/p/montoto/38.jpg"],"katsu-ifc":["img/p/katsu-ifc/01.jpg","img/p/katsu-ifc/02.jpg","img/p/katsu-ifc/03.jpg","img/p/katsu-ifc/04.jpg","img/p/katsu-ifc/05.jpg","img/p/katsu-ifc/06.jpg","img/p/katsu-ifc/07.jpg","img/p/katsu-ifc/08.jpg","img/p/katsu-ifc/09.jpg","img/p/katsu-ifc/10.jpg","img/p/katsu-ifc/11.jpg","img/p/katsu-ifc/12.jpg","img/p/katsu-ifc/13.jpg","img/p/katsu-ifc/14.jpg","img/p/katsu-ifc/15.jpg","img/p/katsu-ifc/16.jpg","img/p/katsu-ifc/17.jpg","img/p/katsu-ifc/18.jpg"],"culinary":["img/p/culinary/01.jpg","img/p/culinary/02.jpg","img/p/culinary/03.jpg","img/p/culinary/04.jpg","img/p/culinary/05.jpg","img/p/culinary/06.jpg","img/p/culinary/07.jpg","img/p/culinary/08.jpg","img/p/culinary/09.jpg","img/p/culinary/10.jpg","img/p/culinary/11.jpg","img/p/culinary/12.jpg","img/p/culinary/13.jpg","img/p/culinary/14.jpg"],"katsu-famille":["img/p/katsu-famille/01.jpg","img/p/katsu-famille/02.jpg","img/p/katsu-famille/03.jpg","img/p/katsu-famille/04.jpg","img/p/katsu-famille/05.jpg","img/p/katsu-famille/06.jpg","img/p/katsu-famille/07.jpg","img/p/katsu-famille/08.jpg","img/p/katsu-famille/09.jpg","img/p/katsu-famille/10.jpg","img/p/katsu-famille/11.jpg","img/p/katsu-famille/12.jpg","img/p/katsu-famille/13.jpg","img/p/katsu-famille/14.jpg","img/p/katsu-famille/15.jpg","img/p/katsu-famille/16.jpg","img/p/katsu-famille/17.jpg","img/p/katsu-famille/18.jpg","img/p/katsu-famille/19.jpg","img/p/katsu-famille/20.jpg","img/p/katsu-famille/21.jpg","img/p/katsu-famille/22.jpg","img/p/katsu-famille/23.jpg","img/p/katsu-famille/24.jpg","img/p/katsu-famille/25.jpg","img/p/katsu-famille/26.jpg","img/p/katsu-famille/27.jpg","img/p/katsu-famille/28.jpg","img/p/katsu-famille/29.jpg","img/p/katsu-famille/30.jpg","img/p/katsu-famille/31.jpg","img/p/katsu-famille/32.jpg","img/p/katsu-famille/33.jpg","img/p/katsu-famille/34.jpg","img/p/katsu-famille/35.jpg"],"vezzly":["img/p/vezzly/01.jpg","img/p/vezzly/02.jpg","img/p/vezzly/03.jpg","img/p/vezzly/04.jpg","img/p/vezzly/05.jpg","img/p/vezzly/06.jpg","img/p/vezzly/07.jpg","img/p/vezzly/08.jpg","img/p/vezzly/09.jpg"],"hbyh":["img/p/hbyh/01.jpg","img/p/hbyh/02.jpg","img/p/hbyh/03.jpg","img/p/hbyh/04.jpg","img/p/hbyh/05.jpg","img/p/hbyh/06.jpg","img/p/hbyh/07.jpg","img/p/hbyh/08.jpg","img/p/hbyh/09.jpg","img/p/hbyh/10.jpg"],"shinhan":["img/p/shinhan/01.jpg","img/p/shinhan/02.jpg","img/p/shinhan/03.jpg","img/p/shinhan/04.jpg"],"chungnam":["img/p/chungnam/01.jpg","img/p/chungnam/02.jpg","img/p/chungnam/03.jpg","img/p/chungnam/04.jpg","img/p/chungnam/05.jpg","img/p/chungnam/06.jpg"],"chungju":["img/p/chungju/01.jpg","img/p/chungju/02.jpg","img/p/chungju/03.jpg","img/p/chungju/04.jpg","img/p/chungju/05.jpg","img/p/chungju/06.jpg","img/p/chungju/07.jpg","img/p/chungju/08.jpg","img/p/chungju/09.jpg"],"hanul":["img/p/hanul/01.jpg","img/p/hanul/02.jpg","img/p/hanul/03.jpg","img/p/hanul/04.jpg","img/p/hanul/05.jpg","img/p/hanul/06.jpg","img/p/hanul/07.jpg","img/p/hanul/08.jpg"],"changwon":["img/p/changwon/01.jpg","img/p/changwon/02.jpg","img/p/changwon/03.jpg","img/p/changwon/04.jpg","img/p/changwon/05.jpg","img/p/changwon/06.jpg","img/p/changwon/07.jpg","img/p/changwon/08.jpg"],"janggunmok":["img/p/janggunmok/01.jpg","img/p/janggunmok/02.jpg","img/p/janggunmok/03.jpg","img/p/janggunmok/04.jpg","img/p/janggunmok/05.jpg","img/p/janggunmok/06.jpg","img/p/janggunmok/07.jpg","img/p/janggunmok/08.jpg","img/p/janggunmok/09.jpg","img/p/janggunmok/10.jpg","img/p/janggunmok/11.jpg"]};
+const ART={"stella":[{"i":"img/a/stella/01.jpg","c":"","d":"","w":0},{"i":"img/a/stella/02.jpg","c":"","d":"","w":0},{"i":"img/a/stella/03.jpg","c":"","d":"","w":0},{"i":"img/a/stella/04.jpg","c":"","d":"","w":0},{"i":"img/a/stella/05.jpg","c":"","d":"","w":0},{"i":"img/a/stella/06.jpg","c":"","d":"","w":0},{"i":"img/a/stella/07.jpg","c":"","d":"","w":0},{"i":"img/a/stella/08.jpg","c":"","d":"","w":0},{"i":"img/a/stella/09.jpg","c":"Drawing","d":"","w":1},{"i":"img/a/stella/10.jpg","c":"Drawing","d":"","w":1},{"i":"img/a/stella/11.jpg","c":"Drawing","d":"","w":1},{"i":"img/a/stella/12.jpg","c":"Drawing","d":"","w":1}],"wonsoju":[],"morevision":[{"i":"img/a/morevision/01.jpg","c":"","d":"","w":0},{"i":"img/a/morevision/02.jpg","c":"","d":"","w":0},{"i":"img/a/morevision/03.jpg","c":"","d":"","w":0}],"montoto":[{"i":"img/a/montoto/01.jpg","c":"","d":"","w":0},{"i":"img/a/montoto/02.jpg","c":"","d":"","w":0},{"i":"img/a/montoto/03.jpg","c":"","d":"","w":0},{"i":"img/a/montoto/04.jpg","c":"","d":"","w":0},{"i":"img/a/montoto/05.jpg","c":"","d":"","w":0},{"i":"img/a/montoto/06.jpg","c":"","d":"","w":0}],"katsu-ifc":[{"i":"img/a/katsu-ifc/01.jpg","c":"Drawing","d":"","w":1}],"culinary":[{"i":"img/a/culinary/01.jpg","c":"","d":"","w":0},{"i":"img/a/culinary/02.jpg","c":"","d":"","w":0},{"i":"img/a/culinary/03.jpg","c":"","d":"","w":0},{"i":"img/a/culinary/04.jpg","c":"","d":"","w":0},{"i":"img/a/culinary/05.jpg","c":"","d":"","w":0},{"i":"img/a/culinary/06.jpg","c":"","d":"","w":0},{"i":"img/a/culinary/07.jpg","c":"","d":"","w":0},{"i":"img/a/culinary/08.jpg","c":"","d":"","w":0},{"i":"img/a/culinary/09.jpg","c":"","d":"","w":0},{"i":"img/a/culinary/10.jpg","c":"","d":"","w":0},{"i":"img/a/culinary/11.jpg","c":"","d":"","w":0},{"i":"img/a/culinary/12.jpg","c":"Drawing","d":"","w":1}],"katsu-famille":[{"i":"img/a/katsu-famille/01.jpg","c":"Material board","d":"Concept proposal \u2014 material board.","w":1}],"vezzly":[{"i":"img/a/vezzly/01.jpg","c":"","d":"","w":1},{"i":"img/a/vezzly/02.jpg","c":"","d":"","w":0},{"i":"img/a/vezzly/03.jpg","c":"","d":"","w":1},{"i":"img/a/vezzly/04.jpg","c":"Concept board","d":"Concept proposal \u2014 cover.","w":1},{"i":"img/a/vezzly/05.jpg","c":"Concept board","d":"","w":1},{"i":"img/a/vezzly/06.jpg","c":"Drawing","d":"","w":1},{"i":"img/a/vezzly/07.jpg","c":"Drawing","d":"","w":1}],"hbyh":[{"i":"img/a/hbyh/01.jpg","c":"","d":"","w":0},{"i":"img/a/hbyh/02.jpg","c":"","d":"","w":0},{"i":"img/a/hbyh/03.jpg","c":"","d":"","w":0},{"i":"img/a/hbyh/04.jpg","c":"","d":"","w":0},{"i":"img/a/hbyh/05.jpg","c":"","d":"","w":0},{"i":"img/a/hbyh/06.jpg","c":"","d":"","w":0},{"i":"img/a/hbyh/07.jpg","c":"","d":"","w":0},{"i":"img/a/hbyh/08.jpg","c":"","d":"","w":0},{"i":"img/a/hbyh/09.jpg","c":"","d":"","w":0},{"i":"img/a/hbyh/10.jpg","c":"","d":"","w":0},{"i":"img/a/hbyh/11.jpg","c":"","d":"","w":0},{"i":"img/a/hbyh/12.jpg","c":"","d":"","w":0},{"i":"img/a/hbyh/13.jpg","c":"Drawing","d":"","w":1},{"i":"img/a/hbyh/14.jpg","c":"Drawing","d":"","w":1},{"i":"img/a/hbyh/15.jpg","c":"Drawing","d":"","w":1}],"shinhan":[{"i":"img/a/shinhan/01.jpg","c":"Proposal board","d":"Shinhan Bank Digi-log Branch \u2014 winning bid. Proposal design (2F) and execution design including all furniture design, ordering, finish selection and site supervision.","w":1},{"i":"img/a/shinhan/02.jpg","c":"Proposal board","d":"2F floor plan, material board and 3D views compared with the completed space.","w":1},{"i":"img/a/shinhan/03.jpg","c":"Proposal board","d":"1F Consulting Lounge \u2014 completed photos, furniture 3D modeling and drawings.","w":1},{"i":"img/a/shinhan/04.jpg","c":"Proposal board","d":"1F Concierge Desk \u2014 completed photo, materials, furniture 3D modeling and drawings.","w":1},{"i":"img/a/shinhan/05.jpg","c":"Proposal board","d":"Future Sales Lab and back office \u2014 completed photos, materials and drawings.","w":1}],"chungnam":[{"i":"img/a/chungnam/01.jpg","c":"Proposal board","d":"Dream Starship \u2014 a space-ship themed hall for content-creation, disaster escape and future-issue workshops.","w":1},{"i":"img/a/chungnam/02.jpg","c":"Proposal board","d":"Dream Starship escape rooms \u2014 three English-quiz missions: the sunken city, the barren land and the burning forest (\"Back to the Nature\").","w":1},{"i":"img/a/chungnam/03.jpg","c":"Proposal board","d":"Dream Starship \u2014 3F plan and zoning.","w":1},{"i":"img/a/chungnam/04.jpg","c":"Proposal board","d":"Design drawing \u2014 3F ceiling plan with color, material and lighting system.","w":1},{"i":"img/a/chungnam/05.jpg","c":"Proposal board","d":"Design drawing \u2014 elevations.","w":1},{"i":"img/a/chungnam/06.jpg","c":"Proposal board","d":"COEILI Planet \u2014 concept board.","w":1},{"i":"img/a/chungnam/07.jpg","c":"Proposal board","d":"COEILI Planet \u2014 concept board.","w":1},{"i":"img/a/chungnam/08.jpg","c":"Proposal board","d":"3F Dream Starship \u2014 zoning: Space Platform, Contents Lab, Activity Zone, Sustainable Development Lab and Epilogue Show.","w":1}],"chungju":[{"i":"img/a/chungju/01.jpg","c":"Proposal board","d":"Completed perspective \u2014 \"Go, Earth Guardians! What is the secret of 1.5\u00b0C?\" A two-floor climate journey through weather, observation and climate response.","w":1},{"i":"img/a/chungju/02.jpg","c":"Proposal board","d":"2F \u2014 Weather Observation History: an interactive digital book and Science On a Sphere globe with 120+ contents.","w":1},{"i":"img/a/chungju/03.jpg","c":"Proposal board","d":"1F special zone \u2014 Weather Big Data Center: a hands-on learning space where children decode weather maps and play forecaster.","w":1}],"hanul":[{"i":"img/a/hanul/01.jpg","c":"Proposal board","d":"Bird's-eye view \u2014 \"Nature, people, movement: a platform connecting them all.\" Structural improvement plan (Intact \u2192 Untact \u2192 Ontact).","w":1},{"i":"img/a/hanul/02.jpg","c":"Proposal board","d":"Facade plan \u2014 a transitional space that opens Energy Farm to nature, with an intelligent facade and water garden.","w":1},{"i":"img/a/hanul/03.jpg","c":"Proposal board","d":"Floor plan & user experience \u2014 opening the building to nature and widening the range of visitor activity.","w":1},{"i":"img/a/hanul/04.jpg","c":"Proposal board","d":"Circulation plan \u2014 routes that move indoors and out, make child supervision easy and suit VIP tours.","w":1},{"i":"img/a/hanul/05.jpg","c":"Proposal board","d":"Outdoor playground \u2014 climb, roll and hang between the Energy Farm letters to experience natural energy.","w":1},{"i":"img/a/hanul/06.jpg","c":"Proposal board","d":"Outdoor zones \u2014 mission play and net play that explain KHNP's power sources.","w":1},{"i":"img/a/hanul/07.jpg","c":"Proposal board","d":"Zone A, Kids area \u2014 an energy adventure with the Trust Friends characters to find the energy ball.","w":1},{"i":"img/a/hanul/08.jpg","c":"Proposal board","d":"Zone A, Kids area \u2014 interactive items explaining energy sources: photo zone, sea power plant, energy tree and whale theater.","w":1}],"changwon":[{"i":"img/a/changwon/01.jpg","c":"Proposal board","d":"Completed perspective \u2014 \"Ripples of Democracy\": B1 3D theater, 1F reenactment hall, 2F archive of justice, 3F education room, 4F office.","w":1},{"i":"img/a/changwon/02.jpg","c":"Proposal board","d":"Exhibition highlights \u2014 multi-screen prologue, AR / VR experiences and a 1960s student-protest simulation across 1F and 2F.","w":1},{"i":"img/a/changwon/03.jpg","c":"Proposal board","d":"Prologue \u2014 \"The cry of that day returns as today's echo.\" Opening narrative of the 3.15 Democracy Movement and table of contents.","w":1},{"i":"img/a/changwon/04.jpg","c":"Proposal board","d":"Exhibition theme & storyline \u2014 \"Spread out! The Echo of Justice\": a floor-by-floor journey from the facade and Welcome Hall to the B1 3D theater.","w":1},{"i":"img/a/changwon/05.jpg","c":"Proposal board","d":"Circulation & operation plan \u2014 a one-way route that deepens the storyline, with separate operator and accessible routes.","w":1},{"i":"img/a/changwon/06.jpg","c":"Proposal board","d":"Memorial space \u2014 an eye-catching media facade and an open tribute space where anyone can leave a message for the 3.15 heroes.","w":1},{"i":"img/a/changwon/07.jpg","c":"Proposal board","d":"Welcome Hall & 1st exhibition hall \u2014 the old Democratic Party office recreated with an immersive multi-screen prologue show.","w":1},{"i":"img/a/changwon/08.jpg","c":"Proposal board","d":"Education room & special exhibition hall \u2014 a flexible multi-purpose hall for community classes, seminars and exhibitions.","w":1},{"i":"img/a/changwon/09.jpg","c":"Proposal board","d":"Exhibition environment \u2014 materials, color and lighting plan, plus universal design for barrier-free access.","w":1}],"janggunmok":[{"i":"img/a/janggunmok/01.jpg","c":"Proposal board","d":"Gathering rest area 1 \u2014 \"A resting place open to all\": an observation deck over the Janggunmok rocks.","w":1},{"i":"img/a/janggunmok/02.jpg","c":"Proposal board","d":"Gathering rest area 1 \u2014 Seomjin River observation deck with an eco-trail board game table and info kiosk.","w":1},{"i":"img/a/janggunmok/03.jpg","c":"Proposal board","d":"Trails 1\u20132 \u2014 interactive panels on fish, insects and wild animals of the Seomjin River.","w":1},{"i":"img/a/janggunmok/04.jpg","c":"Proposal board","d":"Play rest area 2 \u2014 \"Make your own Seomjin River\" sand table, AR toad experience and a self-powered spinner.","w":1},{"i":"img/a/janggunmok/05.jpg","c":"Proposal board","d":"Trails 3\u20134 \u2014 panels on dragonflies, insects and trees of Janggunmok.","w":1},{"i":"img/a/janggunmok/06.jpg","c":"Proposal board","d":"Rest area 3 \u2014 \"A place where memories of nature pile up\": moon photo zone and SNS viral point.","w":1},{"i":"img/a/janggunmok/07.jpg","c":"Proposal board","d":"Bridge of Life \u2014 a media facade and skywalk landmark, with a dark-sky operating plan to protect wildlife.","w":1},{"i":"img/a/janggunmok/08.jpg","c":"Proposal board","d":"Skywalk & AR scope \u2014 media facade scenario \"Light of the Seasons\" across spring, summer, autumn and winter.","w":1}]};
+const FILMS={"stella":["vid/stella.mp4"],"morevision":["vid/morevision-1.mp4","vid/morevision-2.mp4","vid/morevision-3.mp4"]};
+const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){const p=v.play();p&&p.catch(()=>{})}else v.pause()}),{threshold:.35});
+function artOf(x){const a=ART[x.img]||[],f=FILMS[x.img]||[];let o='';if(a.length)o+=`<section class="pj-art"><span class="sp">${a.some(m=>!m.c)?'Renderings &amp; Drawings':'Drawings'}</span><h3>${a.some(m=>!m.c)?'Renderings &amp; Drawings':'Drawings &amp; Boards'}</h3><div class="art-grid">${a.map(m=>`<figure class="${m.w?'wide':''}"><img src="${m.i}" alt="${esc(x.t)} — ${esc(m.c||'rendering')}" loading="lazy">${m.c||m.d?`<figcaption>${m.c?`<b>${esc(m.c)}</b>`:''}${m.d?`<span>${esc(m.d)}</span>`:''}</figcaption>`:''}</figure>`).join('')}</div></section>`;if(f.length)o+=`<section class="pj-art"><span class="sp">Film</span><h3>Film</h3><div class="films">${f.map(v=>`<video src="${v}" muted loop playsinline controls preload="metadata"></video>`).join('')}</div></section>`;return o;}
+function galOf(x){return GAL[x.img]||[];}
+const INT=[
+{t:'Seongsu Stella',s:'Multi-cultural complex',img:'stella',f:[['Client','Neuromeka'],['Role','Main Designer'],['Type','Multi-cultural complex'],['Location','Seongdong-gu, Seoul'],['Area','450 m²'],['Scope','Concept proposal, spatial design, planning, construction support'],['Completed','Aug 2024']],
+ d:['Seongsu Stella is a contemporary multi-cultural venue in Seongsu-dong that hosts a wide range of cultural experiences.','After analysing the client\'s needs and market trends, I designed a space optimised for a rental business that combines dining and exhibitions. The layout was planned to get the most out of the floor area and to bring different functions together efficiently, so visitors can come for many purposes and content can be staged freely.']},
+{t:'WON SOJU',s:'Welcome lounge',img:'wonsoju',f:[['Client','WON SOJU'],['Role','Main Designer'],['Type','Welcome lounge'],['Location','Gangnam-gu, Seoul'],['Scope','Concept proposal, spatial design, planning, construction management'],['Completed','Dec 2022']],
+ d:['The welcome lounge on the ground floor of the WON SOJU office was designed around the brand image, bringing traditional Korean elements into a simple, modern language.','The space puts the products and brand identity in front of guests the moment they walk in, and a long bar table gives a practical place to welcome visitors.']},
+{t:'MORE VISION',s:'Lounge & rooftop',img:'morevision',f:[['Client','MORE VISION Entertainment'],['Role','Main Designer'],['Type','Lounge & rooftop'],['Location','Gangnam-gu, Seoul'],['Scope','Concept proposal, spatial design, furniture design, planning'],['Completed','Jun 2022']],
+ d:['The lounge and rooftop of MORE VISION Entertainment were designed to reflect the creativity and diversity of its musicians.','The lounge is trend-led and modern so it works as a set for short-form content, and it stays flexible for many uses. Because the client wanted a place that could host a party one day and be a quiet retreat the next, I introduced modular furniture that lets the space change with each activity.']},
+{t:'Monttotto',s:'Clothing showroom',img:'montoto',f:[['Client','Monttotto'],['Role','Main Designer'],['Type','Clothing showroom'],['Location','Gangnam-gu, Seoul'],['Area','57.8 m²'],['Scope','Concept proposal, spatial design, furniture design, planning, construction support'],['Completed','May 2022']],
+ d:['The concept of "Gradation" expresses the Monttotto brand. Gradually changing elements catch the customer\'s eye and draw them deeper into the space.','Acrylic, gravel and metal were arranged in line with the concept to create a distinctive flow and transition, strengthening the link between brand identity and space and giving visitors a visual and sensory experience.']},
+{t:'KATSU8 · IFC Mall',s:'Restaurant',img:'katsu-ifc',f:[['Client','KATSU8'],['Role','Main Designer'],['Type','Restaurant'],['Location','IFC Mall, Seoul'],['Area','Approx. 149 m² (45 py)'],['Scope','Concept proposal, spatial design, planning'],['Completed','Mar 2023']],
+ d:['This design reinterprets the KATSU8 brand as a premium line. Natural elements and a palette centred on black create a refined, elegant atmosphere.','The KATSU8 identity is kept while Eastern-inspired details add a sense of luxury. ALC block carving brings a crafted detail that sets the store apart and points to a new direction for the brand.']},
+{t:'Culinary Square by Ourhome',s:'Food court',img:'culinary',f:[['Client','Ourhome'],['Role','Main Designer'],['Type','Food court'],['Location','Yeouido, Seoul'],['Area','528 m² (160 py)'],['Scope','Concept proposal, spatial design, planning, construction support'],['Completed','Sep 2023']],
+ d:['Culinary Square was conceived as a plaza where people can experience global food cultures in one place while enjoying rest, comfort and a little excitement.','With many brands sharing the floor, the project needed one unifying concept and clear rules for zoning and design. The client also wanted to keep the central column and the existing design above it, so I preserved as much of the original as possible while shaping each zone around its brand.','The floor is organised into three zones. In the Blue Lounge Zone guests order quickly at kiosks and eat in a spacious seating area; the Street and Terrace Zones are casual dining areas with table ordering and closer service.']},
+{t:'KATSU8 · Famille Station',s:'Restaurant',img:'katsu-famille',f:[['Client','KATSU8'],['Role','Main Designer'],['Type','Restaurant'],['Location','Seoul'],['Scope','Concept proposal, spatial design, planning, construction management'],['Completed','Apr 2023']],
+ d:['A premium reinterpretation of the KATSU8 brand: natural elements, a black-toned palette and Eastern details create a sophisticated, elegant atmosphere while keeping the original identity.','Along the store\'s long, narrow walls, artwork printed on fabric is set between two sheets of glass. The feature carries the brand identity, defines the character of the space and draws customers in.']},
+{t:'VEZZLY Bakery',s:'Bakery',img:'vezzly',f:[['Client','VEZZLY'],['Role','Main Designer'],['Type','Bakery'],['Location','Hyundai Department Store Mokdong, Seoul'],['Area','96 m² (29 py)'],['Scope','Concept proposal, spatial design, planning'],['Completed','Oct 2022']],
+ d:['Stone and wood stand for unchanging value and essence, and for the time VEZZLY has carefully kept.','Under the concept "Foundation", natural materials express the brand\'s identity. Furniture design and placement were studied closely to make the most of a triangular floor plan.']},
+{t:'H BY H',s:'Lifestyle retail',img:'hbyh',f:[['Studio','Elephant Design Studio'],['Role','Main Designer'],['Type','Lifestyle retail floor'],['Location','KINTEX, Goyang'],['Scope','Spatial design, 3D visualization, floor plan'],['Completed','Jan 2022']],
+ d:['A lifestyle retail floor for H BY H, planned as a calm, gallery-like backdrop for homeware, furniture and bedding.','Long mint-green display counters, terrazzo surfaces and slim metal shelving organise the floor into clear product zones, so customers can browse freely while each category keeps its own stage.']},
+{t:'Shinhan Bank',s:'Digi-log branch · winning bid',img:'shinhan',f:[['Client','Shinhan Bank'],['Role','Junior Designer'],['Type','Bank interior'],['Location','Seoul'],['Area','1F 354.56 m² + 2F 256.42 m²'],['Scope','Spatial design, planning, construction support'],['Completed','Jun 2021']],
+ d:['As mobile banking grows, I designed the second floor as a place where customers stay longer and enjoy digital content: a calm pause for busy people. Instead of a flashy, unfamiliar digital space, I chose a natural mood and layered materials with different textures to keep the space in harmony.','After the proposal won the bid, I worked as the execution designer, responsible for furniture design, ordering and supervision. I designed furniture around the bank\'s devices and staff workflows, and took part in the full interior process: drawings for the second floor, office and meeting room, finish selection and site management.']}
+];
+const EXH=[
+{t:'Chungnam Foreign Language Education Center',s:'Education & exhibition',img:'chungnam',f:[['Client','Chungcheongnam-do Office of Education'],['Role','Main Designer'],['Type','Bid proposal (winning)'],['Location','Chungcheongnam-do, Korea'],['Area','3F, 340 m²'],['Scope','Spatial design, planning'],['Tools','3ds Max, V-Ray'],['Proposal','Oct 2020']],
+ d:['I was responsible for the overall design of the third floor and proposed a space plan built on the client\'s needs. The goal was an environment where students learn English effectively through media.','The concept was inspired by a spaceship, for a futuristic and creative atmosphere. I designed spaces for engaging activities, including a filming studio for creating content, a discussion area and an escape room where students learn English through play, and produced the visuals in 3ds Max and V-Ray.']},
+{t:'National Chungju Science Museum',s:'Meteorological science',img:'chungju',f:[['Client','National Chungju Meteorological Science Museum'],['Role','Main Designer'],['Type','Bid proposal'],['Location','Chungju, Korea'],['Area','350 m² + outdoor space'],['Scope','Spatial design, planning'],['Tools','3ds Max, V-Ray, Lumion'],['Proposal','Apr 2021']],
+ d:['I designed the outdoor space, learning area and history exhibition. Outdoors, children can play freely while getting to know weather observation instruments; the learning area and history exhibition were each shaped around their own concept and purpose.','The outdoor scenes were rendered in 3ds Max and Lumion for a lively feel, and the interiors in 3ds Max and V-Ray for detail and realism. The project brings weather science education and hands-on experience together.']},
+{t:'Hanul Energy Farm',s:'Visitor centre renewal',img:'hanul',f:[['Client','Korea Hydro & Nuclear Power (KHNP)'],['Role','Main Designer'],['Type','Bid proposal'],['Location','Gyeongsangbuk-do, Korea'],['Area','Approx. 1,584 m² / outdoor'],['Scope','Spatial design, planning'],['Tools','3ds Max, V-Ray, Lumion'],['Proposal','Oct 2020']],
+ d:['A redesign of the visitor centre for KHNP, one of Korea\'s largest energy companies, including an outdoor playground and a dedicated children\'s area.','The new playground connects to the visitor centre and teaches how energy works through play: a net playground lets children climb and explore different energy sources. Indoors, a safe and creative kids\' area combines play with learning about energy and nature.']},
+{t:'3.15 Uprising Memorial Space',s:'Memorial exhibition',img:'changwon',f:[['Client','Changwon 3.15 Uprising Memorial'],['Role','Main Designer'],['Type','Bid proposal'],['Location','Changwon, Gyeongsangnam-do, Korea'],['Area','Approx. 350 m² / outdoor'],['Scope','Spatial design, planning'],['Tools','3ds Max, V-Ray, Lumion'],['Proposal','Feb 2021']],
+ d:['An exhibition space on the historic site of the 3.15 Uprising. The ground floor holds a recreated rigged polling station and a multi-screen video room; the third floor a flexible multi-purpose hall, a special exhibition room and stairs; the fourth floor offices, plus the outdoor façade.','To make the small ground floor work harder I created the multi-screen room, and symbolic sculptures of falsified ballots guide visitors through the lobby and galleries. The hall applies universal design with moving desks for wheelchair users, and the exhibition room uses movable walls so shows can change each season.','Because surrounding shops made the site easy to miss, I proposed an interactive memorial installation and a media façade to give it a strong street presence.']},
+{t:'Janggunmok Ecotourism',s:'Eco-exhibition & landmark',img:'janggunmok',f:[['Client','Sunchang-gun'],['Role','Main Designer'],['Type','Bid proposal'],['Location','Sunchang-gun, Jeollabuk-do, Korea'],['Scope of site','2 bridge viewpoints, 3 rest areas, 2 km walking path'],['Responsibilities','Spatial design, planning'],['Tools','3ds Max, V-Ray, Lumion'],['Proposal','Dec 2020']],
+ d:['A landmark plan to celebrate the natural ecosystem of the Seomjin River at Janggunmok. I redesigned structures to sit in harmony with nature using universal design, and added exhibition elements including a media façade for the suspension bridge.','In total I designed three themed rest areas, four ecological villages and 28 pieces of content along the route.']}
+];
+const CA=[
+{t:'Oasis — Concord Brentwood',l:'Burnaby, BC · 3 buildings · Amenity & residential millwork',p:[['Read the ID set','Review the interior design drawings for millwork intent.'],['Extract our scope','Isolate the millwork scope across all three buildings.'],['Take dimensions','Dimension the scope and check it against site conditions.'],['Organize details','Resolve and organize details for shop drawings and fabrication.']],d:'Lobby and corridor wall panels, mail rooms, a basketball gym wood ceiling, change-room vanities and penthouse oak handrails.',r:['Shop drawing review against ID drawings, RFIs and ASIs','Installation sequencing and site access with the general contractor','Finish samples, colour matching and mock-ups','Quantity takeoffs and option cost comparisons','Site safety documents (FLHA, ECP)']},
+{t:'59 ENZO',l:'Residential cabinetry',d:'Kitchen, closet and vanity cabinetry.',r:['Cabinet shop drawing and design change review','Site measurement and mock-up unit verification','Backing and bracket details with the site team']},
+{t:'Block 15 — Metal Chain',l:'Toronto, ON · Whiskey lounge feature',d:'Suspended gold chain and rail feature for an amenity lounge.',r:['Shop drawings for rails, joints, end caps and suspension','Install locations checked against the ceiling plan','Support spacing, anchors and template install with the site']},
+{t:'Block 22 — Crystal Rail',l:'Toronto, ON · Feature lighting rail',d:'Crystal feature lighting on metal and wood rails.',r:['Diagnosed fabrication issues found on site','Revised the detail: 50 mm rail, magnetic removable wood piece, new end caps','Followed sample installation and LED testing']}
+];
+const SD=[{"i": "img/sd/01.jpg", "t": "Gymnasium \u2014 Acoustic Ceiling Plan", "d": "Acoustic panel and wood faux-beam layout, with a suspended-load summary prepared for structural review."}, {"i": "img/sd/04.jpg", "t": "Gymnasium \u2014 Faux Beam Ceiling Details", "d": "Ceiling sections showing acoustic panels, plywood backing and bent-steel faux beams on a hat-track system."}, {"i": "img/sd/07.jpg", "t": "Squash Court \u2014 Wall Elevations", "d": "Fiberesin panel layout on a 4\u00d78 module with court lines, tin board and cut-to-fit zones."}, {"i": "img/sd/08.jpg", "t": "Squash Court \u2014 Wall Detail", "d": "Wall section, panel joint with aluminum spline and stud spacing notes for the framing trade."}, {"i": "img/sd/09.jpg", "t": "Stair \u2014 Handrail & Glass Pony Wall", "d": "U-shaped stair handrail with tempered-glass pony wall: plan and elevations."}, {"i": "img/sd/10.jpg", "t": "Stair \u2014 Handrail Details", "d": "Sections of the stained-oak cap, steel support and aluminum glass channel."}, {"i": "img/sd/11.jpg", "t": "Elevator Lobby \u2014 Metal Slat & Wood Panel", "d": "Elevator opening with metal slats, wood panels and reveals coordinated to the elevator frame."}, {"i": "img/sd/12.jpg", "t": "Lobby \u2014 Pony Wall at Guardrail", "d": "Wood slat pony wall with LED cap and handrail on standoffs, with 3D views."}, {"i": "img/sd/13.jpg", "t": "Lobby \u2014 Recessed Base & Metal Strip Proposal", "d": "Proposal for a recessed wall base and metal strip, with two finish options for the design team."}, {"i": "img/sd/14.jpg", "t": "Feature Rail \u2014 Revised Section", "d": "Revised crystal-rail section with a magnetic removable wood panel for LED access."}];
+const ALL=[...INT,...EXH];
+
+/* build */
+const plate=(x,i,k)=>`<div class="pw" style="--d:${(k%3)*0.12}s"><button class="plate" type="button" data-i="${i}" aria-label="${esc(x.t)}, open project">
+<div class="im"><img src="img/${esc(x.img)}.jpg" alt="${esc(x.t)}" decoding="async"><div class="ov"><h3>${esc(x.t)}</h3><span>${esc(x.s)}</span></div></div></button>
+<div class="cap"><b>${esc(x.f.find(r=>r[0]==='Completed'||r[0]==='Proposal')[1])}</b>${esc(x.f.find(r=>r[0]==='Location')[1])}</div></div>`;
+document.getElementById('int').innerHTML=INT.map((x,k)=>plate(x,k,k)).join('');
+document.getElementById('exh').innerHTML=EXH.map((x,k)=>plate(x,k+INT.length,k)).join('');
+document.getElementById('ca').innerHTML=CA.map(x=>`<article class="job"><div class="rv"><h3>${esc(x.t)}</h3><div class="sp loc">${esc(x.l)}</div></div>
+<div class="rv"><p>${esc(x.d)}</p><ul>${x.r.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>${x.p?`<div class="flow-h">From ID drawings to our scope</div><ol class="flow">${x.p.map(([a,b])=>`<li><b>${esc(a)}</b>${esc(b)}</li>`).join('')}</ol>`:''}</div></article>`).join('');
+document.getElementById('sdg').innerHTML=SD.map(x=>`<button type="button" class="rv" data-src="${x.i}"><div class="th"><img src="${x.i}" alt="${esc(x.t)}" loading="lazy"></div><h4>${esc(x.t)}</h4><p>${esc(x.d)}</p></button>`).join('');
+const lbx=document.createElement('div');lbx.className='lbx';lbx.innerHTML='<img alt="">';document.body.appendChild(lbx);
+document.getElementById('sdg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lbx.querySelector('img').src=b.dataset.src;lbx.classList.add('on')});
+lbx.onclick=()=>lbx.classList.remove('on');document.addEventListener('keydown',e=>{if(e.key==='Escape')lbx.classList.remove('on')});
+const nm=document.querySelector('.name');nm.innerHTML=[...'Jina Lee'].map((c,i)=>`<span aria-hidden="true" style="transition-delay:${.35+i*.06}s">${c===' '?'&nbsp;':c}</span>`).join('');
+document.querySelectorAll('.words').forEach(el=>{el.innerHTML=el.textContent.trim().split(/\s+/).map((w,i)=>`<span class="w" style="transition-delay:${i*.045}s">${esc(w)}</span>`).join(' ')});
+document.getElementById('yrs').textContent=Math.max(9,new Date().getFullYear()-2017);
+const words=['Millwork','Interior','Exhibition','Spatial Design'];
+const row=words.map((w,i)=>`<span class="${i%2?'f':''}">${w}</span>`).join('');
+const mq=document.getElementById('mq');mq.innerHTML=row+row+row;
+
+/* loader */
+let started=false;const start=()=>{if(started)return;started=true;const ld=document.getElementById('ld');ld.classList.add('up');document.body.classList.remove('lock');setTimeout(()=>document.body.classList.add('go'),350);setTimeout(()=>ld.remove(),1700)};
+if(RM){document.getElementById('ld').remove();document.body.classList.remove('lock');document.body.classList.add('go')}
+else{const t0=performance.now();const fire=()=>setTimeout(start,Math.max(0,1300-(performance.now()-t0)));if(document.readyState==='complete')fire();else addEventListener('load',fire,{once:true});setTimeout(start,3500)}
+
+/* reveal on scroll */
+const show=el=>{const im=el.classList.contains('pw')&&el.querySelector('img');
+if(im&&!im.complete){const go=()=>el.classList.add('in');im.addEventListener('load',go,{once:true});im.addEventListener('error',go,{once:true});setTimeout(go,2500)}else el.classList.add('in')};
+const targets=[...document.querySelectorAll('.rv,.rvx,.sh,.words,.pw,.job')];
+if(!('IntersectionObserver' in window)){targets.forEach(el=>el.classList.add('in'))}
+else{const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){show(en.target);io.unobserve(en.target)}}),{threshold:0,rootMargin:'0px 0px -4% 0px'});targets.forEach(el=>io.observe(el))}
+/* preload every project photo so plates are ready before they scroll in */
+ALL.forEach(x=>{const i=new Image();i.src=`img/${x.img}.jpg`});
+
+/* scroll-driven: header, hero parallax, marquee, plate parallax */
+const hd=document.getElementById('hd'),ph=document.getElementById('ph'),hin=document.getElementById('hin');
+let lastY=scrollY,mx=0,ticking=false;const pws=[...document.querySelectorAll('.pw')];
+const frame=()=>{ticking=false;const y=scrollY;
+hd.classList.toggle('solid',y>60);hd.classList.toggle('hide',y>innerHeight*.8&&y>lastY);lastY=y;
+if(!RM){if(y<innerHeight*1.2){ph.style.transform=`translate3d(0,${y*.25}px,0)`;hin.style.transform=`translate3d(0,${y*.45}px,0)`;hin.style.opacity=Math.max(0,1-y/(innerHeight*.7))}
+const r=mq.parentElement.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight){mq.style.transform=`translate3d(${-(innerHeight-r.top)*.35%(mq.scrollWidth/3)}px,0,0)`}
+for(const p of pws){const b=p.getBoundingClientRect();if(b.bottom>0&&b.top<innerHeight){const c=(b.top+b.height/2-innerHeight/2)/innerHeight;p.style.setProperty('--py',`${(c*-18).toFixed(1)}px`)}}}};
+addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(frame)}},{passive:true});frame();
+
+/* cursor */
+const cur=document.getElementById('cur');
+if(!RM&&matchMedia('(pointer:fine)').matches){let tx=innerWidth/2,ty=innerHeight/2,cx=tx,cy=ty;
+cur.style.opacity=0;addEventListener('mousemove',e=>{tx=e.clientX;ty=e.clientY;cur.style.opacity=1});document.addEventListener('mouseleave',()=>cur.style.opacity=0);
+const loop=()=>{cx+=(tx-cx)*.18;cy+=(ty-cy)*.18;cur.style.transform=`translate3d(${cx}px,${cy}px,0)`;requestAnimationFrame(loop)};loop();
+document.addEventListener('mouseover',e=>{cur.classList.toggle('big',!!e.target.closest('.plate,.cat')&&!pj.classList.contains('on'));cur.classList.toggle('sm',!e.target.closest('.plate,.cat')&&!!e.target.closest('a,button'))})}
+
+/* project panel */
+const pj=document.getElementById('pj'),pjc=document.getElementById('pjc');let at=0,last=null;
+const render=i=>{at=(i+ALL.length)%ALL.length;const x=ALL[at],nx=ALL[(at+1)%ALL.length];
+pjc.innerHTML=`<img class="pj-hero" src="img/${esc(x.img)}.jpg" alt="${esc(x.t)}">
+<div class="pj-body"><div class="pj-head"><div><div class="sp">${at<INT.length?'Interior':'Exhibition'}</div><h2 id="pjt" style="margin-top:14px">${esc(x.t)}</h2>
+<div class="pj-desc">${x.d.map(p=>`<p>${esc(p)}</p>`).join('')}</div></div>
+<dl class="facts2">${x.f.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl></div>
+<div class="pj-gal">${galOf(x).map((u,i)=>typeof u==='string'?`<img src="${u}" alt="${esc(x.t)} view ${i+1}" loading="lazy">`:`<h4 class="gh">${esc(u.h)}</h4>`).join('')}</div>${artOf(x)}
+<button class="pj-next" type="button"><span class="sp">Next project</span><b>${esc(nx.t)}</b></button></div>`;
+pjc.querySelectorAll('.films video').forEach(v=>{v.muted=true;vio.observe(v)});pjc.querySelector('.pj-next').onclick=()=>show2(at+1);pj.scrollTop=0};
+const show2=i=>{render(i);if(!pj.classList.contains('on')){pj.classList.add('on');document.body.style.overflow='hidden'}pj.focus()};
+const close=()=>{pj.classList.remove('on');pjc.querySelectorAll('video').forEach(v=>v.pause());document.body.style.overflow='';last&&last.focus()};
+document.addEventListener('click',e=>{const p=e.target.closest('.plate');if(p){last=p;show2(+p.dataset.i)}});
+pj.querySelector('.x').onclick=close;pj.querySelector('.pv').onclick=()=>show2(at-1);pj.querySelector('.nx').onclick=()=>show2(at+1);
+document.addEventListener('keydown',e=>{if(!pj.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show2(at-1);if(e.key==='ArrowRight')show2(at+1)});
+}
+</script>
+</body>
+</html>
